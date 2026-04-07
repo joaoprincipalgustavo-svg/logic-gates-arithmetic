@@ -70,7 +70,4 @@ def add_history(key):
     history.append(key)
     export_history()
 
-# =========================
-# INICIALIZA HISTÓRICO DO ARQUIVO
-# =========================
 history = load_history()
