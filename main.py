@@ -1,11 +1,14 @@
-# Imports
-import time
-import gates
-# Imports
+# ========================
+# main.py corrigido
+# ========================
 
-# Global variables $ Dictionary for the gates
-from gates import XOR, AND, OR, NAND, NOR, XNOR, export_history, load_history # Variable names for the functions
-from gates import history # Variable name for the history array
+import time
+import gates  # importa o módulo completo
+
+# importa as funções lógicas e add_history
+from gates import XOR, AND, OR, NAND, NOR, XNOR, load_history, add_history
+
+# Dicionários das portas
 gate_dict = {
     '1': 'XOR',
     '2': 'AND',
@@ -22,101 +25,79 @@ gate_functions = {
     'NOR': NOR,
     'XNOR': XNOR
 }
-# Global variables $ Dictionary for the gates
-
-# Apresentation 
 
 print("Welcome to the logical gates function! This function will take two binary digits (0 or 1) and return their result.")
 time.sleep(1)
+
 def nand_mode():
-    pass
+    pass  # você pode implementar depois
+
 def run_truth_table():
     print("\nWhat logical gate do you want to see the truth table for?")
     for key, value in gate_dict.items():
-        print(f"Gate is {value} for ({key})") # Xor for 1...
+        print(f"Gate is {value} for ({key})")
 
     while True:
-        choice = input("Enter the number corresponding to the logical gate you want to see the truth table for: ")
-        if choice not in gate_dict:
-            print("Error: Input must be 1 or 2 or 3 or 4 or 5 or 6")
-        else:
+        choice = input("Enter the number corresponding to the logical gate: ")
+        if choice in gate_dict:
             gate = gate_dict[choice]
             break
-        print("invalid input, please try again.")
+        print("Invalid input, please try again.")
 
     inputs = [(0, 0), (0, 1), (1, 0), (1, 1)]
-
     print(f"\nA B | {gate}")
     print("-" * 10)
-
-
     for a, b in inputs:
         result = gate_functions[gate](a, b)
         print(f"{a} {b} | {result}")
+    print()
 
-    print() # This is just to add a new line after the truth table
 def run_gates():
     print("Please select a logical gate:")
-    for key, value in gate_dict.items(): # key, value are in specific order based on dict
-        print(f"{value} ({key})") # Detail: value = xor.../key = 1...
+    for key, value in gate_dict.items():
+        print(f"{value} ({key})")
 
-    # Apresentation
-
-    # Defines the choise as a var, and parameterize with the gates
-
-    while True:  # This is a infinite loop, it will keep asking for input until the user gives a valid input
-        choice = input("Enter the number corresponding to the logical gate you want to use: ")
-        if choice not in gate_dict:
-            print("Error: Input must be 1 or 2 or 3 or 4 or 5 or 6")
-        else:
-            gate = gate_dict[choice]  # This gets the name of the gate from the dictionary
-            # in the format 1 => XOR, 2 => AND, 3 => OR, 4 => NAND, 5 => NOR, 6 => XNOR
-            # Basicly its a translation from the number to the name of the gate, and then we can use the name of the gate to get the function from the gate_functions dictionary
+    while True:
+        choice = input("Enter the number corresponding to the logical gate: ")
+        if choice in gate_dict:
+            gate = gate_dict[choice]
             break
+        print("Invalid input, please try again.")
 
     # Inputs
     while True:
         try:
             a = int(input("Enter the first binary digit (0 or 1): "))
-            if a not in (0, 1):
-                print("Error: The first input must be a binary digit (0 or 1). Please try again.")
-            else:
+            if a in (0, 1):
                 break
+            print("Error: must be 0 or 1.")
         except ValueError:
-            print("Error: The first input must be a binary digit (0 or 1). Please try again.")
+            print("Error: must be a number 0 or 1.")
 
     while True:
         try:
             b = int(input("Enter the second binary digit (0 or 1): "))
-            if b not in (0, 1):
-                print("Error: The second input must be a binary digit (0 or 1). Please try again.")
-            else:
+            if b in (0, 1):
                 break
+            print("Error: must be 0 or 1.")
         except ValueError:
-            print("Error: The second input must be a binary digit (0 or 1). Please try again.")
-    # Inputs
-    # (I seperated a and b into two loops, that's make the code more secure)
+            print("Error: must be a number 0 or 1.")
 
-    # Choices checks
+    # Resultado
     result = gate_functions[gate](a, b)
-    print(f"the result of {gate}({a}, {b}) is: {result}")  # This gets the function of the gate from the dictionary and applies it to a and b
-    # Choices checks
+    print(f"\nThe result of {gate}({a}, {b}) is: {result}")
 
-    print(f"\nThe result of {gate}({a}, {b}) is : {result}")
-
-    # History section
-    key = f"{gate}{a}{b}"  # key é string
-    # Adicionar ao histórico e salvar
-    gates.history_add(key)   # adiciona a chave ao array
-    gates.export_history()   # escreve no arquivo history/history.txt
-
-    print("\nHistory of generated keys")  # /n Acumula as linhas em várias keys
-    for i, k in enumerate(load_history(), 1):  # enumarete acumula as strings "keys"
-        print(f"{i}: {k}") # /n Acumula as linhas em várias keys
-
+    # Histórico
+    key = f"{gate}{a}{b}"  # ex: XOR01
+    add_history(key)        # adiciona e salva
+    print("\nHistory of generated keys:")
+    for i, k in enumerate(load_history(), 1):
+        print(f"{i}: {k}")
     print()
-    # History section
 
+# ========================
+# MENU
+# ========================
 while True:
     print("\n=== MENU ===")
     print("1 - Use logical gate")
