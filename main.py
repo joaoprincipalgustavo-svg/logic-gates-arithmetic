@@ -1,6 +1,5 @@
 # Imports
 import time
-import json
 import gates
 # Imports
 
