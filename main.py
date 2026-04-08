@@ -10,7 +10,7 @@ gate_dict = {
     '4': 'NAND',
     '5': 'NOR',
     '6': 'XNOR'
-}
+}                      # basicly a translator from number to gate name
 gate_functions = {
     'XOR': XOR,
     'AND': AND,
@@ -86,7 +86,7 @@ def run_gates():
     # Histórico
     key = f"{gate}{a}{b}" 
     add_history(key)       
-    print("\nHistory of generated keys:")
+    print("\nHistory of generated keys:")   # i like it
     for i, k in enumerate(load_history(), 1):
         print(f"{i}: {k}")
     print()
